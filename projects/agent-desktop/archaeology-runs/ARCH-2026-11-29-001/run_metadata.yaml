@@ -1,0 +1,104 @@
+run_id: ARCH-2026-11-29-001
+job_id: KA-2026-11-29-001
+project: agent-desktop
+repository: https://github.com/vercel-labs/agent-desktop.git
+mode: initial
+priority: A
+target:
+  tag: v1.3.1
+  commit: b0b7277bea09b770ef9d1fb45aad667bc432cd57
+  commit_time: "2026-11-13T12:36:59-08:00"
+  subject: "chore(release): 1.3.1 (#680)"
+  npm_version: "1.3.1"
+  npm_shasum: "7ec645dc27a3191ab6d0ab7fa23033ed1980a20a"
+  npm_unpacked_size: 31974390
+baseline: null
+skill:
+  name: knowledge-archaeology
+  version: v3.2
+  path: /home/user/.super_doubao/super-doubao-runtime/workspace/.user_skills/knowledge-archaeology
+started_at: "2026-11-29T00:00:00+08:00"
+completed_at: "2026-11-29T02:45:00+08:00"
+timestamps:
+  manifest: 2026-11-29
+  snapshot: 2026-11-29
+  package_written: 2026-11-29T02:30:00+08:00
+repository_snapshot:
+  clone: archaeology-jobs/ARCH-2026-11-29-001/repo
+  shallow: true
+  detached_head: true
+  size: 112M
+  tracked_files: 3798
+  rust_lines_core_cli_tests: 105891
+  test_annotations: 2464
+  installed: false
+  built: false
+  tests_executed: false
+quality:
+  ek_nodes: 45
+  ek_edges: 136
+  ek_avg_out_degree: 3.02
+  ek_orphans: 0
+  ko_total: 11
+  ko_l3: 7
+  ko_l4: 4
+  ko_l5: 0
+  ko_memberships: 47
+  ko_unique_eks: 45
+  candidates: 10
+  evidence_rows: 54
+  distinct_anchors: 54
+  flows: 7
+  counterexample_attacks: 33
+  counterexample_survives: 23
+  counterexample_narrowed: 10
+  counterexample_refuted: 0
+  runtime_probes: 0
+validation:
+  self:
+    status: CONDITIONAL_PASS
+    contradictions: 0
+    open_checks:
+      - no build / no test execution
+      - no CLI/MCP/clipboard/Wayland runtime probe
+      - macOS/Windows adapters only structurally covered
+      - FFI responsibility boundary not read
+  independent:
+    status: PARTIAL_PASS_WITH_DOWNGRADE
+    report: 06-validation/independent_audit.md
+    blind_reconstruction: true
+    judgments:
+      CONFIRMED: 6
+      PARTIALLY_CONFIRMED: 4
+      OVER_GENERALIZED: 1
+      DOWNGRADED: 2
+      CONTRADICTED: 2
+      MISSING: 3
+      NEEDS_HUMAN_REVIEW: 2
+    corrected_facts:
+      - state_root_mode_not_enforced_for_existing_override
+      - session_liveness_is_file_lock_not_heartbeat
+      - pre_dispatch_unknown_is_stamped_not_delivered
+  reconciled:
+    status: DONE
+    report: 06-validation/reconciliation.md
+deliverables:
+  - 00_overview/overview.md
+  - 01-project-layer/project_layer.md
+  - 02-engineering-knowledge/ek_graph.md
+  - 03-knowledge-layer/knowledge_layer.md
+  - 04-flow-atlas/flow_atlas.md
+  - 05-candidates/candidates.md
+  - 06-validation/evidence_index.md
+  - 06-validation/counterexample_ledger.md
+  - 06-validation/independent_audit.md
+  - 06-validation/reconciliation.md
+  - run_metadata.yaml
+scope_notes:
+  read_only_target: true
+  knowlegemap_read_only: true
+  production_skill_read_only: true
+  corpus_written: true
+  feishu_written: false
+  one_deep_project: true
+  skill_evolution_triggered: false

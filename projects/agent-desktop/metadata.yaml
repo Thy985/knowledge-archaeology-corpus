@@ -1,0 +1,33 @@
+project: agent-desktop
+slug: agent-desktop
+repository: https://github.com/vercel-labs/agent-desktop.git
+version: 1.3.1
+commit: b0b7277bea09b770ef9d1fb45aad667bc432cd57
+commit_message: "chore(release): 1.3.1 (#680)"
+commit_timestamp: 2026-11-13T12:36:59-08:00
+skill_version: knowledge-archaeology v3.2
+archaeologized_at: 2026-11-29
+mode: initial
+priority: A
+run_id: ARCH-2026-11-29-001
+source_entry: "KnowlegeMap 03_expansion_queue/candidates/[cand]agent-desktop-a11y-desktop-2026-11.md（A 级卡）+ 2026-11-29 radar watch（Computer Use 第一周 Day7 收束，换域 AI Infra / 本地边缘）"
+
+summary: >-
+  agent-desktop（Rust 1.3.1，Apache-2.0，27,216 stars，3,798 tracked files，105,891 行核心 Rust）
+  是 vercel-labs 的本地桌面操作 CLI/MCP：把 a11y 树观察、快照 ref、动作门、投递语义、
+  机器级 lease 和统一 envelope 拼成“可重放的桌面动作契约”。架构 = CLI(clap 61 命令) +
+  常驻 stdio MCP(每 tool call spawn 当前 binary) + batch(顺序非原子) + C FFI(进程内 adapter)，
+  core 只依赖 PlatformAdapter trait，平台 crate 在编译期选择。
+  本次考古产出 45 EK（136 边，平均出边 3.02，游离 0）/11 KO（L3×7，L4×4，L5×0；47 memberships）
+  /7 类 Flow/10 Candidates/54 Evidence。关键认知：KO-01 ref 不是指针而是每次动作前重新挣得的
+  身份证明（capture proof + 整窗唯一 + live 复检）；KO-03 重试是 delivery 安全与 retryable 的
+  二维契约，safe 不等于会成功，且无跨调用 exactly-once；KO-05 headed 只是两个布尔许可，
+  semantic 可用或 FocusedApplication 需求会把 policy 压回 headless；KO-06 两把锁固定
+  “cursor 先于 interaction lease”；KO-07 CLI/MCP/batch/FFI 共享命令契约但不共享事务边界；
+  KO-08 MCP 排除 --stdin，文本参数只能进子进程 argv，绕开 CLI stdin 保密路径。
+  独立审计（盲重建）6 CONFIRMED + 4 PARTIALLY_CONFIRMED + 1 OVER_GENERALIZED
+  + 2 DOWNGRADED + 2 CONTRADICTED + 3 MISSING + 2 NEEDS_HUMAN_REVIEW；
+  Reconciliation 修正 state root 已有目录 mode 不校验、session liveness 为文件锁非心跳、
+  pre-dispatch Unknown 统一 not_delivered 三处事实偏差，并把 57 命令收紧为“进入 dispatch，
+  不等于平台可用”。未 build、未跑测试、未启 GUI；所有结论可追溯到 v1.3.1 源码。
+  Skill Evolution 未触发（缺陷属事实核验/边界表述，不构成系统性 skill 缺陷）。
